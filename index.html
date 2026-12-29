@@ -768,6 +768,27 @@
 
   .verdict-claim { color: var(--text); font-weight: 300; }
 
+  /* Fixed tag order, so agreement is visible at a glance down the column */
+  .verdict-tags { flex-shrink: 0; display: inline-flex; gap: 0.25rem; }
+
+  .verdict-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    padding: 0.1em 0.45em;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+  }
+
+  .verdict-tag.off { color: var(--text-muted); opacity: 0.25; }
+
+  .verdict-row .verdict-badge { min-width: 8.8rem; }
+
+  @media (max-width: 700px) {
+    .verdict-row { flex-wrap: wrap; }
+    .verdict-row .verdict-badge { min-width: 0; }
+    .verdict-claim { flex-basis: 100%; }
+  }
+
   .verdict-summary {
     margin-top: 0.9rem;
     padding-top: 0.7rem;
@@ -1136,7 +1157,7 @@
     Ring
   </div>
   <div class="tagline">Tři hlasy, jedna otázka</div>
-  <div class="tagline" style="opacity:0.5">v0.5.6</div>
+  <div class="tagline" style="opacity:0.5">v0.5.7</div>
   <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Přepnout téma" style="margin-left:auto">
     <svg id="themeIconMoon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     <svg id="themeIconSun" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -1588,7 +1609,7 @@ Vynes verdikt ve DVOU částech:
 
 ČÁST 1 — HODNOCENÍ TVRZENÍ
 Vypiš každé klíčové tvrzení jako jeden řádek v přesném formátu:
-STATUS|MODEL|TVRZENÍ
+STATUS|KDO|TVRZENÍ
 
 STATUS musí být přesně jedno z: BRAVE | OK | OBECNE | CHYBA | NEOVERITELNE
 BRAVE = tvrzení je přímo potvrzeno konkrétním Brave zdrojem (uveď číslo zdroje v tvrzení)
@@ -1597,14 +1618,15 @@ OBECNE = platí obecně ale ne specificky pro tento případ
 CHYBA = tvrzení je prokazatelně špatně
 NEOVERITELNE = nelze ověřit, není zdroj
 
-MODEL je: Claude / GPT-4o / Gemini / Všichni
+KDO je seznam všech, kdo toto tvrzení sami uvádějí, oddělený čárkou. Povolené názvy: Claude, GPT, Gemini, Brave.
+Model uveď jen tehdy, když tvrzení v jeho odpovědi opravdu je. Brave uveď jen tehdy, když totéž říká konkrétní webový zdroj. Kdo tvrzení popírá nebo nezmiňuje, toho neuváděj.
 TVRZENÍ je stručně (max 60 znaků)
 
 Příklad:
-BRAVE|Gemini|ACF-50 neutralizuje korozi — potvrzeno [1] a [3]
-OK|Všichni|WD-40 se rychle odpaří a neposkytuje trvalou ochranu
+BRAVE|Gemini, Brave|ACF-50 neutralizuje korozi — potvrzeno [1] a [3]
+OK|Claude, GPT, Gemini|WD-40 se rychle odpaří a neposkytuje trvalou ochranu
 OBECNE|Claude|Poměr míchání 1:50 — obecné pravidlo, pro trial neověřeno
-CHYBA|GPT-4o|Castrol Power 1 Racing 2T vhodný pro trial — silniční olej
+CHYBA|GPT|Castrol Power 1 Racing 2T vhodný pro trial — silniční olej
 NEOVERITELNE|Gemini|TRS spolupracuje s NILS — žádný zdroj
 
 ČÁST 2 — VERDIKT
@@ -1621,7 +1643,7 @@ Příklad:
 
 Dodržuj přesný formát — žádný jiný text mezi řádky ČÁSTI 1.
 
-BUĎ STRUČNÝ: v ČÁSTI 1 uveď nejvýše 8 nejdůležitějších tvrzení, shodná tvrzení modelů slouč do jednoho řádku (Všichni), každé max 60 znaků. Chybná a nebezpečná tvrzení uveď vždy přednostně. ČÁST 2: jedna věta. ČÁST 3 zachovej v plné kvalitě.`;
+BUĎ STRUČNÝ: v ČÁSTI 1 uveď nejvýše 8 nejdůležitějších tvrzení, shodná tvrzení modelů slouč do jednoho řádku a ve sloupci KDO vypiš všechny, každé max 60 znaků. Chybná a nebezpečná tvrzení uveď vždy přednostně. ČÁST 2: jedna věta. ČÁST 3 zachovej v plné kvalitě.`;
     return callClaude(prompt, apiKey, null, CLAUDE_JUDGE_MODEL);
   }
 
@@ -1660,6 +1682,21 @@ BUĎ STRUČNÝ: v ČÁSTI 1 uveď nejvýše 8 nejdůležitějších tvrzení, sh
   }
 
   // --- Verdict renderer ---
+  // Shows who makes the claim; sources that do not make it stay dimmed
+  function verdictTags(who) {
+    const sources = [
+      ['Claude', 'var(--claude)',  /claude|všichni/i],
+      ['GPT',    'var(--gpt)',     /gpt|všichni/i],
+      ['Gemini', 'var(--gemini)',  /gemini|všichni/i],
+      ['Brave',  'var(--brave-c)', /brave/i],
+    ];
+    if (!sources.some(([, , re]) => re.test(who))) return `<span class="verdict-model">${who}</span>`;
+    return '<span class="verdict-tags">' + sources.map(([name, color, re]) => re.test(who)
+      ? `<span class="verdict-tag" style="color:${color}" title="${name} to tvrdí">${name}</span>`
+      : `<span class="verdict-tag off" title="${name} to neuvádí" aria-hidden="true">${name}</span>`
+    ).join('') + '</span>';
+  }
+
   function renderVerdict(text) {
     const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
     const rows = [];
@@ -1668,7 +1705,7 @@ BUĎ STRUČNÝ: v ČÁSTI 1 uveď nejvýše 8 nejdůležitějších tvrzení, sh
     let section = 1; // 1=claims, 2=verdict, 3=answer
 
     const badgeMap = {
-      'BRAVE':         ['brave',       '⬤ Brave zdroj'],
+      'BRAVE':         ['brave',       '⬤ Doloženo'],
       'OK':            ['ok',          '✓ Potvrzeno'],
       'OBECNE':        ['obecne',      '~ Obecně'],
       'CHYBA':         ['chyba',       '✗ Chyba'],
@@ -1699,7 +1736,7 @@ BUĎ STRUČNÝ: v ČÁSTI 1 uveď nejvýše 8 nejdůležitějších tvrzení, sh
         const [cls, label] = badgeMap[status.toUpperCase()];
         rows.push(`<div class="verdict-row">
           <span class="verdict-badge ${cls}">${label}</span>
-          <span class="verdict-model">${model}</span>
+          ${verdictTags(model)}
           <span class="verdict-claim">${claim}</span>
         </div>`);
       } else if (rows.length > 0) {
