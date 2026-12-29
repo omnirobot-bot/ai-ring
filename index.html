@@ -346,7 +346,8 @@
     width: 100%;
   }
 
-  .query-input::placeholder { color: var(--text-muted); }
+  .query-input::placeholder { color: var(--text-muted); opacity: 0.5; font-style: italic; }
+  .query-input:focus::placeholder { opacity: 0.25; }
 
   .image-bar {
     display: flex;
@@ -694,93 +695,6 @@
     font-weight: 500;
   }
 
-  /* ── Section collapsible ── */
-  .section-collapse-body {
-    position: relative;
-    overflow: hidden;
-    transition: max-height 0.4s ease;
-  }
-
-  .section-collapse-body.collapsed { max-height: 120px; }
-
-  .section-fade {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 64px;
-    pointer-events: none;
-    transition: opacity 0.3s;
-  }
-
-  .section-toggle-btn {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin: 0.7rem auto 0;
-    padding: 0.28em 0.9em;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--text-muted);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: border-color 0.15s, color 0.15s;
-    width: fit-content;
-  }
-
-  .section-toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-  .section-chevron {
-    transition: transform 0.3s ease;
-    display: inline-flex;
-  }
-
-  /* ── Synthesis ── */
-  .synthesis-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--r);
-    padding: 1.6rem 1.8rem;
-    box-shadow: var(--shadow-sm);
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.4s 0.15s, transform 0.4s 0.15s;
-    margin-bottom: 1rem;
-    border-left: 3px solid var(--accent);
-  }
-
-  .synthesis-card.visible { opacity: 1; transform: translateY(0); }
-
-  .synthesis-header {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.9rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
-  }
-
-  .synthesis-icon {
-    font-size: 0.85rem;
-    color: var(--accent);
-  }
-
-  .synthesis-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    font-weight: 500;
-    color: var(--accent);
-  }
-
-  .synthesis-text {
-    font-size: 0.9rem;
-    line-height: 1.8;
-    color: var(--text);
-    font-weight: 300;
-  }
-
   /* ── Debate card ── */
   .debate-card {
     background: var(--surface);
@@ -814,63 +728,6 @@
     letter-spacing: 0.08em;
     font-weight: 500;
     color: #6A9ABF;
-  }
-
-  .debate-round-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.66rem;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    margin-bottom: 0.9rem;
-  }
-
-  .debate-entries {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.9rem;
-    margin-bottom: 1.4rem;
-  }
-
-  @media (max-width: 700px) {
-    .debate-entries { grid-template-columns: 1fr; }
-  }
-
-  .debate-entry {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    padding: 1rem;
-    border-radius: var(--r-sm);
-  }
-
-  .debate-entry-model {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.07em;
-    margin-bottom: 0.55rem;
-    font-weight: 600;
-  }
-
-  .debate-entry-text {
-    font-size: 0.84rem;
-    line-height: 1.7;
-    color: var(--text);
-    font-weight: 300;
-  }
-
-  .debate-verdict {
-    border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
-    margin-top: 1rem;
-    padding-top: 1.1rem;
-  }
-
-  .debate-verdict-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.66rem;
-    letter-spacing: 0.1em;
-    color: #6A9ABF;
-    text-transform: uppercase;
-    margin-bottom: 0.7rem;
   }
 
   /* ── Verdict rows ── */
@@ -1279,7 +1136,7 @@
     Ring
   </div>
   <div class="tagline">Tři hlasy, jedna otázka</div>
-  <div class="tagline" style="opacity:0.5">v0.4.0</div>
+  <div class="tagline" style="opacity:0.5">v0.5.6</div>
   <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Přepnout téma" style="margin-left:auto">
     <svg id="themeIconMoon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     <svg id="themeIconSun" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -1377,7 +1234,8 @@
       <textarea
         class="query-input"
         id="queryInput"
-        placeholder="Na co se chceš zeptat? Všechny tři AI odpoví najednou..."
+        placeholder="Sem napiš svůj dotaz…"
+        aria-label="Dotaz"
         onkeydown="handleKeydown(event)"
         onpaste="handlePaste(event)"
       ></textarea>
@@ -1397,10 +1255,6 @@
     <div class="status-bar" id="statusBar"></div>
     <div class="loading-queue" id="loadingQueue" style="display:none">
       <span class="queue-step" id="q_models">◎ Modely</span>
-      <span class="queue-sep">→</span>
-      <span class="queue-step" id="q_synthesis">◎ Syntéza</span>
-      <span class="queue-sep">→</span>
-      <span class="queue-step" id="q_defense">◎ Obhajoby</span>
       <span class="queue-sep">→</span>
       <span class="queue-step" id="q_judge">◎ Soudce</span>
       <span class="queue-sep">→</span>
@@ -1625,7 +1479,11 @@
   }
 
   // --- API calls ---
-  async function callClaude(question, apiKey, image = null) {
+  // Cheap model for the answer; stronger one only for the judge
+  const CLAUDE_MODEL = 'claude-haiku-5-5';
+  const CLAUDE_JUDGE_MODEL = 'claude-sonnet-4-6';
+
+  async function callClaude(question, apiKey, image = null, model = CLAUDE_MODEL) {
     const content = image
       ? [
           { type: 'image', source: { type: 'base64', media_type: image.mimeType, data: image.base64 } },
@@ -1641,14 +1499,24 @@
         'anthropic-dangerous-direct-browser-access': 'true'
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 1500,
+        model,
+        max_tokens: 4096, // on Haiku 5.5 this also covers thinking tokens
         messages: [{ role: 'user', content }]
       })
     });
-    if (!response.ok) throw new Error(`Claude API error: ${response.status}`);
+    if (!response.ok) {
+      const err = await response.json().catch(() => null);
+      const detail = (err?.error?.message || '').replace(/</g, '&lt;');
+      if (/credit balance is too low/i.test(detail)) {
+        throw new Error('Na Anthropic účtu došel kredit. Dobij ho v Claude Console v sekci Billing.');
+      }
+      throw new Error(`Claude API error: ${response.status}${detail ? ` (${detail})` : ''}`);
+    }
     const data = await response.json();
-    return { text: data.content[0].text, truncated: data.stop_reason === 'max_tokens' };
+    // Thinking blocks may precede the text, so pick text blocks by type
+    const text = data.content.filter(b => b.type === 'text').map(b => b.text).join('');
+    if (!text) throw new Error(`Claude nevrátil text (${data.stop_reason})`);
+    return { text, truncated: data.stop_reason === 'max_tokens' };
   }
 
   async function callGPT(question, apiKey, image = null) {
@@ -1695,58 +1563,7 @@
     return { text: data.candidates[0].content.parts[0].text, truncated: data.candidates[0].finishReason === 'MAX_TOKENS' };
   }
 
-  // --- Defense round: each model defends via its own API ---
-  const DEFENSE_INSTRUCTIONS = `
-Pravidla obhajoby — MUSÍŠ dodržet:
-1. Vyber 2–4 klíčová tvrzení ze své odpovědi.
-2. U každého tvrzení uveď zdroj ve formátu: [Autor/Instituce, rok nebo "přibližně rok"] nebo [název studie/zprávy]. Pokud zdroj neznáš, napiš výslovně "NEPODLOŽENO".
-3. Napadni 1–2 konkrétní tvrzení soupeřů — ne obecně, ale cituj přesně co řekli a proč je to nepřesné nebo nepodložené.
-4. Nepiš žádné úvody ani závěry. Jen seznam tvrzení se zdroji a protiargumenty.
-5. Maximálně 180 slov. Bez markdown.`;
-
-  async function callClaudeDefense(question, myAnswer, others, apiKey) {
-    const prompt = `Otázka: "${question}"
-
-Tvoje odpověď:
-${myAnswer}
-
-Soupeři:
-GPT-4o: ${others.gpt || '(nedostupné)'}
-Gemini: ${others.gemini || '(nedostupné)'}
-${DEFENSE_INSTRUCTIONS}`;
-    const r = await callClaude(prompt, apiKey);
-    return r.text;
-  }
-
-  async function callGPTDefense(question, myAnswer, others, apiKey) {
-    const prompt = `Otázka: "${question}"
-
-Tvoje odpověď:
-${myAnswer}
-
-Soupeři:
-Claude: ${others.claude || '(nedostupné)'}
-Gemini: ${others.gemini || '(nedostupné)'}
-${DEFENSE_INSTRUCTIONS}`;
-    const r = await callGPT(prompt, apiKey);
-    return r.text;
-  }
-
-  async function callGeminiDefense(question, myAnswer, others, apiKey) {
-    const prompt = `Otázka: "${question}"
-
-Tvoje odpověď:
-${myAnswer}
-
-Soupeři:
-Claude: ${others.claude || '(nedostupné)'}
-GPT-4o: ${others.gpt || '(nedostupné)'}
-${DEFENSE_INSTRUCTIONS}`;
-    const r = await callGemini(prompt, apiKey);
-    return r.text;
-  }
-
-  async function callJudge(question, responses, defenses, braveResult, apiKey) {
+  async function callJudge(question, responses, braveResult, apiKey) {
     const braveSection = braveResult
       ? `--- WEBOVÉ ZDROJE (Brave Search) ---
 Toto jsou reálné stránky nalezené na webu k dané otázce. Porovnej tvrzení modelů s tím co tyto zdroje říkají.
@@ -1760,15 +1577,10 @@ ${braveResult.sources.map((s, i) => `[${i+1}] ${s.title}
 
 Otázka: "${question}"
 
---- KOLO 1: Původní odpovědi ---
+--- ODPOVĚDI MODELŮ ---
 Claude: ${responses.claude || '(nedostupné)'}
 GPT-4o: ${responses.gpt || '(nedostupné)'}
 Gemini: ${responses.gemini || '(nedostupné)'}
-
---- KOLO 2: Obhajoby se zdroji ---
-Claude: ${defenses.claude || '(nevyjádřil se)'}
-GPT-4o: ${defenses.gpt || '(nevyjádřil se)'}
-Gemini: ${defenses.gemini || '(nevyjádřil se)'}
 
 ${braveSection}
 
@@ -1786,7 +1598,7 @@ CHYBA = tvrzení je prokazatelně špatně
 NEOVERITELNE = nelze ověřit, není zdroj
 
 MODEL je: Claude / GPT-4o / Gemini / Všichni
-TVRZENÍ je stručně (max 90 znaků)
+TVRZENÍ je stručně (max 60 znaků)
 
 Příklad:
 BRAVE|Gemini|ACF-50 neutralizuje korozi — potvrzeno [1] a [3]
@@ -1796,7 +1608,7 @@ CHYBA|GPT-4o|Castrol Power 1 Racing 2T vhodný pro trial — silniční olej
 NEOVERITELNE|Gemini|TRS spolupracuje s NILS — žádný zdroj
 
 ČÁST 2 — VERDIKT
-Dvě až tři věty: kdo byl nejpřesnější a proč. Bez omluv.
+Jedna věta: kdo byl nejpřesnější a proč. Bez omluv.
 
 ČÁST 3 — SPRÁVNÁ ODPOVĚĎ
 Napiš 2-4 konkrétní body — co je skutečně pravda k původní otázce.
@@ -1807,9 +1619,10 @@ Příklad:
 → Hadřík namočený v octu odstraní připáleniny bez poškození povrchu
 → Nikdy nepoužívej drátěnku — poškrábe povrch
 
-Dodržuj přesný formát — žádný jiný text mezi řádky ČÁSTI 1.`;
-    const r = await callClaude(prompt, apiKey);
-    return r.text;
+Dodržuj přesný formát — žádný jiný text mezi řádky ČÁSTI 1.
+
+BUĎ STRUČNÝ: v ČÁSTI 1 uveď nejvýše 8 nejdůležitějších tvrzení, shodná tvrzení modelů slouč do jednoho řádku (Všichni), každé max 60 znaků. Chybná a nebezpečná tvrzení uveď vždy přednostně. ČÁST 2: jedna věta. ČÁST 3 zachovej v plné kvalitě.`;
+    return callClaude(prompt, apiKey, null, CLAUDE_JUDGE_MODEL);
   }
 
   // URL tvého Cloudflare Workeru — změň po deployi brave-proxy.js
@@ -1846,31 +1659,6 @@ Dodržuj přesný formát — žádný jiný text mezi řádky ČÁSTI 1.`;
     return { text: answerText, sources };
   }
 
-  async function callSynthesis(question, responses, apiKey) {
-    const prompt = `Uživatel se zeptal: "${question}"
-
-Tři AI modely odpověděly:
-
-Claude: ${responses.claude || '(nedostupné)'}
-
-GPT-4o: ${responses.gpt || '(nedostupné)'}
-
-Gemini: ${responses.gemini || '(nedostupné)'}
-
-Tvůj úkol je vést ostrý křížový výslech těchto odpovědí. Postupuj takto:
-
-ROZPORY: Najdi konkrétní body kde se modely liší nebo si odporují. Cituj přesně co který model řekl.
-
-NEPODLOŽENÁ TVRZENÍ: Která konkrétní tvrzení jsou pouhé assertion bez zdroje — bez autora, instituce, studie nebo roku? Pojmenuj je. Věty jako "výzkumy ukazují" nebo "odborníci tvrdí" bez odkazu jsou nepodložené.
-
-VERDIKT: Která tvrzení mají alespoň nějaký konkrétní základ (jméno, instituce, datum)? Která jsou čistá spekulace?
-
-Piš jako analytik, ne diplomat. Maximálně 250 slov. Bez markdown formátování.`;
-
-    const result = await callClaude(prompt, apiKey);
-    return result;
-  }
-
   // --- Verdict renderer ---
   function renderVerdict(text) {
     const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
@@ -1888,10 +1676,12 @@ Piš jako analytik, ne diplomat. Maximálně 250 slov. Bez markdown formátován
     };
 
     for (const line of lines) {
+      // Match section headings only at line start, with optional markdown (## or **)
+      const heading = line.match(/^[#*\s]*ČÁST\s*([123])(?!\d)/i);
+      if (heading) { section = Number(heading[1]); continue; }
+      if (/^[#*\s]*VERDIKT(?: SOUDCE)?[*:\s]*$/i.test(line)) { section = 2; continue; }
+      if (/^[#*\s]*SPRÁVNÁ ODPOVĚĎ[*:\s]*$/i.test(line)) { section = 3; continue; }
       if (/^#+ |^---+$/.test(line)) continue;
-      if (/ČÁST 1/i.test(line)) { section = 1; continue; }
-      if (/ČÁST 2|VERDIKT SOUDCE/i.test(line)) { section = 2; continue; }
-      if (/ČÁST 3|SPRÁVN|ANSWER/i.test(line)) { section = 3; continue; }
 
       if (section === 3) {
         if (/^(BRAVE|OK|OBECNE|CHYBA|NEOVERITELNE)\|/i.test(line.replace(/^→\s*/, ''))) continue;
@@ -1919,11 +1709,11 @@ Piš jako analytik, ne diplomat. Maximálně 250 slov. Bez markdown formátován
 
     // Fill answer card
     const answerEl = document.getElementById('text_answer');
-    if (answerEl && answerLines.length > 0) {
-      answerEl.innerHTML = answerLines
-        .filter(l => l.startsWith('→') || l.startsWith('-'))
+    const answerPoints = answerLines.filter(l => /^(→|-)/.test(l));
+    if (answerEl && answerPoints.length > 0) {
+      answerEl.innerHTML = answerPoints
         .map(l => {
-          const text = l.replace(/^→\s*|-\s*/, '');
+          const text = l.replace(/^(→|-)\s*/, '');
           return `<div class="answer-point"><span class="answer-arrow">→</span><span>${text}</span></div>`;
         }).join('');
     } else if (answerEl) {
@@ -1933,33 +1723,6 @@ Piš jako analytik, ne diplomat. Maximálně 250 slov. Bez markdown formátován
     const summary = summaryLines.join(' ').trim();
     return (rows.length ? rows.join('') : parseMarkdown(text))
       + (summary ? `<div class="verdict-summary">${parseMarkdown(summary)}</div>` : '');
-  }
-
-  // --- Section toggle (synthesis, debate) ---
-  function toggleSection(id) {
-    const body     = document.getElementById('sbody_' + id);
-    const fade     = document.getElementById('sfade_' + id);
-    const chevron  = document.getElementById('schevron_' + id);
-    const label    = document.getElementById('slabel_' + id);
-    if (!body) return;
-    const collapsed = body.classList.contains('collapsed');
-    if (collapsed) {
-      body.style.maxHeight = body.scrollHeight + 'px';
-      body.classList.remove('collapsed');
-      if (fade) fade.style.opacity = '0';
-      if (chevron) chevron.style.transform = 'rotate(180deg)';
-      if (label) label.textContent = 'Skrýt';
-      body.addEventListener('transitionend', () => {
-        if (!body.classList.contains('collapsed')) body.style.maxHeight = 'none';
-      }, { once: true });
-    } else {
-      body.style.maxHeight = body.scrollHeight + 'px';
-      requestAnimationFrame(() => { body.style.maxHeight = '120px'; });
-      body.classList.add('collapsed');
-      if (fade) fade.style.opacity = '1';
-      if (chevron) chevron.style.transform = '';
-      if (label) label.textContent = 'Zobrazit více';
-    }
   }
 
   // --- Card toggle ---
@@ -2019,7 +1782,7 @@ Piš jako analytik, ne diplomat. Maximálně 250 slov. Bez markdown formátován
 
   // --- Queue indicator ---
   function setQueue(step) {
-    const steps = ['models','synthesis','defense','judge','answer'];
+    const steps = ['models','judge','answer'];
     const q = document.getElementById('loadingQueue');
     if (!q) return;
     q.style.display = 'flex';
@@ -2082,60 +1845,17 @@ Piš jako analytik, ne diplomat. Maximálně 250 slov. Bez markdown formátován
 
     resultsArea.innerHTML = `
       <div class="responses-grid" id="responsesGrid">
-        ${responseCard('claude', 'var(--claude)', 'Claude', 'claude-sonnet-4-6', false)}
+        ${responseCard('claude', 'var(--claude)', 'Claude', CLAUDE_MODEL, false)}
         ${responseCard('gpt',    'var(--gpt)',    'GPT-4o', 'openai',            false)}
         ${responseCard('gemini', 'var(--gemini)', 'Gemini', 'gemini-3.5-flash',  false)}
         ${responseCard('brave',  'var(--brave-c)','Brave',  'web search',        !keys.brave)}
       </div>
-      <div class="synthesis-card" id="synthesisCard">
-        <div class="synthesis-header">
-          <span class="synthesis-icon">§</span>
-          <span class="synthesis-label">Syntéza a kritika</span>
-        </div>
-        <div class="section-collapse-body collapsed" id="sbody_synthesis">
-          <div class="synthesis-text" id="text_synthesis">${skeletonHTML()}</div>
-          <div class="section-fade" id="sfade_synthesis" style="background:linear-gradient(to bottom,transparent,var(--surface))"></div>
-        </div>
-        <button class="section-toggle-btn" id="stoggle_synthesis" onclick="toggleSection('synthesis')">
-          <span class="section-chevron" id="schevron_synthesis">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-          <span id="slabel_synthesis">Zobrazit více</span>
-        </button>
-      </div>
       <div class="debate-card" id="debateCard">
         <div class="debate-header">
           <span class="debate-icon">⚖</span>
-          <span class="debate-label">Křížový výslech — Kolo 2: Obhajoby</span>
+          <span class="debate-label">Verdikt soudce</span>
         </div>
-        <div class="debate-round-label">Každý model obhajuje svá tvrzení</div>
-        <div class="section-collapse-body collapsed" id="sbody_debate">
-          <div class="debate-entries">
-            <div class="debate-entry">
-              <div class="debate-entry-model" style="color:var(--claude)">Claude</div>
-              <div class="debate-entry-text" id="text_defense_claude">${skeletonHTML()}</div>
-            </div>
-            <div class="debate-entry">
-              <div class="debate-entry-model" style="color:var(--gpt)">GPT-4o</div>
-              <div class="debate-entry-text" id="text_defense_gpt">${skeletonHTML()}</div>
-            </div>
-            <div class="debate-entry">
-              <div class="debate-entry-model" style="color:var(--gemini)">Gemini</div>
-              <div class="debate-entry-text" id="text_defense_gemini">${skeletonHTML()}</div>
-            </div>
-          </div>
-          <div class="section-fade" id="sfade_debate" style="background:linear-gradient(to bottom,transparent,var(--surface))"></div>
-        </div>
-        <button class="section-toggle-btn" id="stoggle_debate" onclick="toggleSection('debate')">
-          <span class="section-chevron" id="schevron_debate">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-          <span id="slabel_debate">Zobrazit více</span>
-        </button>
-        <div class="debate-verdict">
-          <div class="debate-verdict-label">Verdikt soudce</div>
-          <div class="debate-verdict-text" id="text_judge">${skeletonHTML()}</div>
-        </div>
+        <div class="debate-verdict-text" id="text_judge">${skeletonHTML()}</div>
       </div>
       <div class="answer-card" id="answerCard" style="opacity:0;transform:translateY(12px)">
         <div class="answer-label">✓ Správná odpověď</div>
@@ -2224,125 +1944,64 @@ Piš jako analytik, ne diplomat. Maximálně 250 slov. Bez markdown formátován
       updateCard('gemini', 'Klíč není zadán — přidej Google API klíč.', true);
     }
 
+    // Brave runs in parallel with the answers
+    let braveResult = null;
+    if (keys.brave) {
+      setStatus('brave', 'loading', 'Brave ověřuje...');
+      promises.push(
+        callBrave(question, keys.brave)
+          .then(r => {
+            braveResult = r;
+            const braveEl = document.getElementById('text_brave');
+            if (braveEl) {
+              if (r.sources.length > 0) {
+                braveEl.innerHTML = r.sources.map(s =>
+                  `<div style="margin-bottom:0.8em">
+                    <a href="${s.url}" target="_blank" rel="noopener" style="color:var(--brave-c);text-decoration:none;font-weight:500">↗ ${s.title}</a>
+                    ${s.description ? `<div style="font-size:0.8rem;color:var(--text);opacity:0.75;margin-top:0.2em;line-height:1.5">${s.description}</div>` : ''}
+                  </div>`
+                ).join('');
+              } else {
+                braveEl.innerHTML = '(Brave nenašel výsledky)';
+              }
+              refreshCardToggle('brave');
+            }
+            setStatus('brave', 'done', 'Brave ✓');
+          })
+          .catch(e => {
+            const braveEl = document.getElementById('text_brave');
+            if (braveEl) braveEl.innerHTML = `<span style="color:#c87474">Brave chyba: ${e.message}</span>`;
+            setStatus('brave', 'error', 'Brave ✗');
+          })
+      );
+    }
+
     // Wait for all
     await Promise.allSettled(promises);
 
-    setQueue('synthesis');
-    // Show synthesis card immediately with skeleton
-    setTimeout(() => {
-      document.getElementById('synthesisCard')?.classList.add('visible');
-    }, 100);
-
-    // Synthesis
-    if (keys.anthropic && (responses.claude || responses.gpt || responses.gemini)) {
-      setStatus('synthesis', 'loading', 'Syntéza...');
-      try {
-        const synthesis = await callSynthesis(question, responses, keys.anthropic);
-        updateCard('synthesis', synthesis.text || synthesis);
-        setStatus('synthesis', 'done', 'Hotovo ✓');
-      } catch(e) {
-        updateCard('synthesis', 'Syntéza selhala: ' + e.message, true);
-        setStatus('synthesis', 'error', 'Syntéza ✗');
-      }
-    } else {
-      updateCard('synthesis', 'Pro syntézu je potřeba Anthropic API klíč.', true);
-    }
-
-    setQueue('defense');
-    // Show debate card immediately with skeletons
+    setQueue('judge');
+    // Show verdict card immediately with skeleton
     setTimeout(() => {
       document.getElementById('debateCard')?.classList.add('visible');
     }, 100);
 
-    // Debate round
+    // Judge verdict
     if (keys.anthropic && (responses.claude || responses.gpt || responses.gemini)) {
-      setStatus('debate', 'loading', 'Výslech kolo 2...');
-      const debatePromises = [];
-      const defenses = { claude: null, gpt: null, gemini: null };
-
-      function updateDebate(id, text, isError = false) {
-        const el = document.getElementById('text_defense_' + id);
-        if (el) {
-          el.innerHTML = isError ? `<span style="color:#c87474">${text}</span>` : text;
-        }
-      }
-
-      if (keys.anthropic && responses.claude) {
-        debatePromises.push(
-          callClaudeDefense(question, responses.claude, responses, keys.anthropic)
-            .then(t => { defenses.claude = t; updateDebate('claude', t); })
-            .catch(e => updateDebate('claude', 'Chyba: ' + e.message, true))
-        );
-      } else {
-        updateDebate('claude', responses.claude ? '(klíč chybí)' : '(model neodpověděl)');
-      }
-
-      if (keys.openai && responses.gpt) {
-        debatePromises.push(
-          callGPTDefense(question, responses.gpt, responses, keys.openai)
-            .then(t => { defenses.gpt = t; updateDebate('gpt', t); })
-            .catch(e => updateDebate('gpt', 'Chyba: ' + e.message, true))
-        );
-      } else {
-        updateDebate('gpt', responses.gpt ? '(klíč chybí)' : '(model neodpověděl)');
-      }
-
-      if (keys.gemini && responses.gemini) {
-        debatePromises.push(
-          callGeminiDefense(question, responses.gemini, responses, keys.gemini)
-            .then(t => { defenses.gemini = t; updateDebate('gemini', t); })
-            .catch(e => updateDebate('gemini', 'Chyba: ' + e.message, true))
-        );
-      } else {
-        updateDebate('gemini', responses.gemini ? '(klíč chybí)' : '(model neodpověděl)');
-      }
-
-      // Brave runs in parallel with defenses
-      let braveResult = null;
-      if (keys.brave) {
-        setStatus('brave', 'loading', 'Brave ověřuje...');
-        debatePromises.push(
-          callBrave(question, keys.brave)
-            .then(r => {
-              braveResult = r;
-              const braveEl = document.getElementById('text_brave');
-              if (braveEl) {
-                if (r.sources.length > 0) {
-                  braveEl.innerHTML = r.sources.map(s =>
-                    `<div style="margin-bottom:0.8em">
-                      <a href="${s.url}" target="_blank" rel="noopener" style="color:var(--brave-c);text-decoration:none;font-weight:500">↗ ${s.title}</a>
-                      ${s.description ? `<div style="font-size:0.8rem;color:var(--text);opacity:0.75;margin-top:0.2em;line-height:1.5">${s.description}</div>` : ''}
-                    </div>`
-                  ).join('');
-                } else {
-                  braveEl.innerHTML = '(Brave nenašel výsledky)';
-                }
-                refreshCardToggle('brave');
-              }
-              setStatus('brave', 'done', 'Brave ✓');
-            })
-            .catch(e => {
-              const braveEl = document.getElementById('text_brave');
-              if (braveEl) braveEl.innerHTML = `<span style="color:#c87474">Brave chyba: ${e.message}</span>`;
-              setStatus('brave', 'error', 'Brave ✗');
-            })
-        );
-      }
-
-      await Promise.allSettled(debatePromises);
-
-      setQueue('judge');
-      // Judge verdict
       setStatus('debate', 'loading', 'Soudce vyhodnocuje...');
       try {
-        const verdict = await callJudge(question, responses, defenses, braveResult, keys.anthropic);
+        const verdict = await callJudge(question, responses, braveResult, keys.anthropic);
         const judgeEl = document.getElementById('text_judge');
-        if (judgeEl) judgeEl.innerHTML = renderVerdict(verdict);
-        setStatus('debate', 'done', 'Výslech ✓');
+        if (judgeEl) {
+          judgeEl.innerHTML = renderVerdict(verdict.text);
+          if (verdict.truncated) {
+            judgeEl.innerHTML += '<div class="verdict-summary">⚠ Verdikt byl zkrácen, model dosáhl limitu tokenů</div>';
+          }
+        }
+        setStatus('debate', 'done', 'Soudce ✓');
       } catch(e) {
         const judgeEl = document.getElementById('text_judge');
         if (judgeEl) judgeEl.innerHTML = `<span style="color:#c87474">Soudce selhal: ${e.message}</span>`;
-        setStatus('debate', 'error', 'Výslech ✗');
+        setStatus('debate', 'error', 'Soudce ✗');
       }
 
       setQueue('answer');
